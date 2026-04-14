@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energias Não Renováveis - Site Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* HEADER E NAVEGAÇÃO */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            border-bottom: 2px solid #FF5722;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logos-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-governo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-aguia {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #FF5722;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF5722;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            border: 3px solid #FF5722;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            animation: pulse-glow 3s ease-in-out infinite;
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 87, 34, 0.6);
+            }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #FF5722, transparent);
+            margin: 30px auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* SEÇÕES DE CONTEÚDO */
+        .section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #FF5722;
+            margin: 20px auto 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 87, 34, 0.15);
+            border-left: 6px solid #FF5722;
+            padding: 40px;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card:hover {
+            background: rgba(255, 87, 34, 0.05);
+            border-color: rgba(255, 87, 34, 0.4);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #FF5722;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .card li {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #a0a0a0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #FF5722;
+            font-size: 12px;
+        }
+
+        /* HIGHLIGHT BOX */
+        .highlight-box {
+            background: rgba(255, 87, 34, 0.15);
+            border: 2px solid #FF5722;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .highlight-value {
+            font-size: 56px;
+            font-weight: 900;
+            color: #fff;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .highlight-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #FF5722;
+            letter-spacing: 2px;
+        }
+
+        /* SEÇÃO FULL WIDTH */
+        .full-width-section {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.1) 0%, rgba(255, 87, 34, 0.05) 100%);
+            border: 1px solid rgba(255, 87, 34, 0.2);
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .full-width-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #FF5722;
+        }
+
+        .full-width-section p {
+            font-size: 16px;
+            color: #b0b0b0;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(255, 87, 34, 0.2);
+            padding: 50px 20px;
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: #FF5722;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #FF7043;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .logos-container {
+                gap: 10px;
+            }
+
+            .logo-governo {
+                height: 45px;
+            }
+
+            .logo-aguia {
+                height: 50px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 30px;
+            }
+
+            .highlight-value {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logos-container {
+                gap: 8px;
+            }
+
+            .logo-governo {
+                height: 35px;
+            }
+
+            .logo-aguia {
+                height: 40px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .section {
+                margin: 50px auto;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logos-container">
+                <img src="https://drive.google.com/uc?export=view&id=14nSOKqh27JF5pwlRcLwp79fBc4X7Nqpu" alt="Governo do Estado do Paraná" class="logo-governo">
+                <img src="https://drive.google.com/uc?export=view&id=16WyQo0lQKjOGBcXwj_kAk32nR1zTPjGe" alt="Logo Águia" class="logo-aguia">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#visao-geral">Visão Geral</a></li>
+                    <li><a href="#tipos">Tipos</a></li>
+                    <li><a href="#impactos">Impactos</a></li>
+                    <li><a href="#transicao">Transição</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-icon">☢️</div>
+        <h1>ENERGIAS NÃO RENOVÁVEIS</h1>
+        <div class="hero-divider"></div>
+        <p>O Pilar da Indústria Moderna e seus Desafios</p>
+        <p class="hero-subtitle">Análise Técnica e Impactos Globais</p>
+    </section>
+
+    <!-- SEÇÃO 1: VISÃO GERAL -->
+    <section class="section" id="visao-geral">
+        <h2 class="section-title">O Que São?</h2>
+        
+        <div class="full-width-section">
+            <h2>🔍 Definição</h2>
+            <p>Fontes de energia encontradas na natureza em quantidades <strong>limitadas</strong>. Seu ciclo de reposição é de milhões de anos, tornando-as finitas na escala de tempo humana. Atualmente, representam aproximadamente <strong>80% da matriz energética global</strong>, sendo fundamentais para a economia mundial.</p>
+        </div>
+
+        <div class="highlight-box">
+            <span class="highlight-value">~80%</span>
+            <span class="highlight-label">Da matriz energética global atual</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>Consumo Global</h3>
+                <p>O consumo de energia não renovável continua crescendo, especialmente em países em desenvolvimento. Em 2024, as emissões de usinas a combustíveis fósseis cresceram 29% em relação ao ano anterior.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Distribuição</h3>
+                <p>A dependência de combustíveis fósseis varia por região. Alguns países têm matrizes mais limpas, enquanto outros ainda dependem fortemente de carvão e petróleo para sua geração de energia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: TIPOS -->
+    <section class="section" id="tipos">
+        <h2 class="section-title">Principais Tipos</h2>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🛢️</div>
+                <h3>Petróleo</h3>
+                <ul>
+                    <li>Principal fonte para transportes</li>
+                    <li>Usado em plásticos e químicos</li>
+                    <li>Altamente poluente quando queimado</li>
+                    <li>Reservas concentradas em poucos países</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⛏️</div>
+                <h3>Carvão Mineral</h3>
+                <ul>
+                    <li>Base da eletricidade mundial</li>
+                    <li>Altamente poluente</li>
+                    <li>Maior emissor de CO₂</li>
+                    <li>Abundante em várias regiões</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💨</div>
+                <h3>Gás Natural</h3>
+                <ul>
+                    <li>"Combustível de transição"</li>
+                    <li>Menos poluente que carvão</li>
+                    <li>Usado em aquecimento e eletricidade</li>
+                    <li>Crescimento acelerado no uso</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚛️</div>
+                <h3>Energia Nuclear</h3>
+                <ul>
+                    <li>Fissão de átomos de Urânio</li>
+                    <li>Não emite CO₂ direto</li>
+                    <li>Lixo radioativo persistente</li>
+                    <li>Risco de acidentes catastróficos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h3>Xisto Betuminoso</h3>
+                <ul>
+                    <li>Fonte emergente de petróleo</li>
+                    <li>Extração cara e complexa</li>
+                    <li>Impacto ambiental severo</li>
+                    <li>Reservas significativas globalmente</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💧</div>
+                <h3>Areias Betuminosas</h3>
+                <ul>
+                    <li>Petróleo viscoso em areia</li>
+                    <li>Extração muito poluente</li>
+                    <li>Canadá é maior produtor</li>
+                    <li>Custos de produção elevados</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: VANTAGENS E DESVANTAGENS -->
+    <section class="section">
+        <h2 class="section-title">Vantagens vs Desvantagens</h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <h3>Vantagens</h3>
+                <ul>
+                    <li>Infraestrutura global consolidada</li>
+                    <li>Custo de extração baixo (em alguns casos)</li>
+                    <li>Geração constante e previsível</li>
+                    <li>Alta eficiência por unidade de volume</li>
+                    <li>Tecnologia madura e confiável</li>
+                    <li>Emprega milhões de pessoas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">❌</div>
+                <h3>Desvantagens</h3>
+                <ul>
+                    <li>Emissão massiva de gases estufa</li>
+                    <li>Esgotamento inevitável das reservas</li>
+                    <li>Dependência geopolítica</li>
+                    <li>Impactos ambientais severos</li>
+                    <li>Poluição do ar e água</li>
+                    <li>Aquecimento global acelerado</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: IMPACTOS -->
+    <section class="section" id="impactos">
+        <h2 class="section-title">Impactos Ambientais</h2>
+        
+        <div class="full-width-section">
+            <h2>🔥 Efeito Estufa e Mudanças Climáticas</h2>
+            <p>A queima de combustíveis fósseis é a maior responsável pelo aquecimento global. Em 2024, as emissões bateram novos recordes, exigindo mudanças drásticas. O limite crítico de +1.5°C de aquecimento global está cada vez mais próximo.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🌡️</div>
+                <h3>Aquecimento Global</h3>
+                <p>As temperaturas médias globais aumentam continuamente. Os últimos anos foram os mais quentes registrados. Consequências incluem derretimento de gelo polar, aumento do nível do mar e eventos climáticos extremos.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💨</div>
+                <h3>Poluição do Ar</h3>
+                <p>A queima de combustíveis libera partículas finas e gases tóxicos. Isso causa problemas respiratórios, doenças cardiovasculares e reduz a expectativa de vida em áreas urbanas altamente poluídas.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💧</div>
+                <h3>Contaminação da Água</h3>
+                <p>Vazamentos de petróleo, resíduos de mineração e escoamento de carvão contaminam rios e oceanos. Isso prejudica ecossistemas aquáticos e afeta a disponibilidade de água potável.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏞️</div>
+                <h3>Degradação do Solo</h3>
+                <p>A mineração de carvão e extração de petróleo destroem habitats naturais. Deixam cicatrizes permanentes na paisagem e reduzem a biodiversidade de forma irreversível.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🦁</div>
+                <h3>Perda de Biodiversidade</h3>
+                <p>Espécies animais e vegetais desaparecem devido à destruição de habitats. A mudança climática acelera a extinção de espécies que não conseguem se adaptar rapidamente.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚠️</div>
+                <h3>Acidificação Oceânica</h3>
+                <p>Os oceanos absorvem CO₂, formando ácido carbônico. Isso reduz o pH da água, prejudicando corais, moluscos e outras formas de vida marinha.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: TRANSIÇÃO ENERGÉTICA -->
+    <section class="section" id="transicao">
+        <h2 class="section-title">Transição Energética</h2>
+        
+        <div class="full-width-section">
+            <h2>🛡️ O Caminho para a Descarbonização</h2>
+            <p>A transição energética é o processo de substituir fontes fósseis por renováveis (solar, eólica, hidrogênio verde). Não é mais uma opção, mas uma necessidade urgente para garantir a sobrevivência do ecossistema global e a estabilidade climática.</p>
+        </div>
+
+        <div class="highlight-box">
+            <span class="highlight-value">2050</span>
+            <span class="highlight-label">Meta de neutralidade de carbono para muitos países</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon">🚗</div>
+                <h3>Eletrificação da Frota</h3>
+                <p>Substituição de veículos a combustão por elétricos. Reduz emissões de CO₂ e poluição urbana. Requer expansão de infraestrutura de carregamento.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏭</div>
+                <h3>Descarbonização Industrial</h3>
+                <p>Indústrias pesadas adotam processos menos poluentes. Uso de hidrogênio verde, eletrificação e captura de carbono são estratégias principais.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔋</div>
+                <h3>Armazenamento em Baterias</h3>
+                <p>Baterias de larga escala permitem armazenar energia renovável. Resolvem o problema da intermitência de solar e eólica.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🇧🇷</div>
+                <h3>Cenário Brasileiro</h3>
+                <p>O Brasil possui uma das matrizes mais limpas do mundo (88% renovável). Forte setor de biocombustíveis, mas ainda depende de petróleo para transportes.</p>
+            </div>
+        </div>
+
+        <div class="full-width-section">
+            <h2>📊 Estatísticas de Transição</h2>
+            <p><strong>2025:</strong> Adição recorde de 793 GW de capacidade renovável globalmente. <strong>Empregos:</strong> Setor de renováveis emprega mais pessoas que fósseis. <strong>Investimento:</strong> Trilhões de dólares sendo investidos em energia limpa. <strong>Tecnologia:</strong> Custos de solar e eólica caem continuamente, tornando-as mais competitivas.</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: CONCLUSÃO -->
+    <section class="section">
+        <h2 class="section-title">Conclusão</h2>
+        
+        <div class="full-width-section">
+            <h2>💡 O Futuro é Agora</h2>
+            <p>As energias não renováveis construíram o mundo moderno, mas sua manutenção ameaça a sobrevivência do ecossistema global. A transição não é mais uma opção, mas uma necessidade urgente. Governos, empresas e indivíduos precisam trabalhar juntos para acelerar a mudança para fontes limpas e sustentáveis. O tempo está se esgotando, mas ainda há esperança se agirmos agora.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 - Energias Não Renováveis | Site Educativo</p>
+            <div class="footer-links">
+                <a href="#visao-geral">Visão Geral</a>
+                <a href="#tipos">Tipos</a>
+                <a href="#impactos">Impactos</a>
+                <a href="#transicao">Transição</a>
+            </div>
+            <p>Desenvolvido para fins educacionais • Baseado em dados da IEA (Agência Internacional de Energia)</p>
+        </div>
+    </footer>
+
+</body>
+</html>
